@@ -50,3 +50,6 @@ class BRepTests(unittest.TestCase):
         split = e1.split([1.0, 2.0])
         newcyl = cyl.replaceShape([(e1, split), (cyl.Vertex2, split.Vertex1)])
         self.assertTrue(newcyl.isValid())
+
+    def testI1DeliberateFailure(self):
+        self.assertEqual(1, 2, "deliberate failure for merge.sh trial (I1)")
