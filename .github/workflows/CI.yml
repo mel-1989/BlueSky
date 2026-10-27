@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+# 3-OS build and test for the cad-fork public fork (brief I1, decision D1).
+# Adapted from upstream's CI_primary.yml and sub_buildPixi.yml: the scheduled, release, labelling,
+# stale, bot, security-scan and translation workflows are removed. Actions are dormant until Max
+# enables them in the fork's Actions tab; nothing here is enabled from the harness.
+
+name: cad-fork CI
+
+on:
+  workflow_dispatch: ~
+  push:
+    branches:
+      - fork/main
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches:
+      - fork/main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cad-fork-CI-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  Pixi:
+    uses: ./.github/workflows/sub_buildPixi.yml
+    with:
+      artifactBasename: Pixi-${{ github.run_id }}
+      testOnBuildDir: true
+      testCoinNodeSnapshots: true
+
+  # Single required check for branch protection.
+  CI-OK:
+    needs: [Pixi]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every build job to have succeeded
+        env:
+          RESULT: ${{ needs.Pixi.result }}
+        run: |
+          echo "Pixi 3-OS build and test: $RESULT"
+          [ "$RESULT" = "success" ]
