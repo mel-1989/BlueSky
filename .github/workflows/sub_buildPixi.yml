@@ -22,7 +22,7 @@
 # ***************************************************************************
 
 # This is a build and test workflow for CI of FreeCAD.
-# This workflow aims at building and testing FreeCAD on a Conda environment on macOS.
+# It builds and tests FreeCAD with the upstream pixi recipe on Windows, Linux and macOS.
 
 name: Pixi Builds
 
