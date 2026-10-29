@@ -108,3 +108,4 @@ public:
 using Part2DObjectPython = App::FeaturePythonT<Part2DObject>;
 
 }  // namespace Part
+// fork edit
