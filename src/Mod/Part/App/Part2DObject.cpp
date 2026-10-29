@@ -295,3 +295,4 @@ PyObject* Part::Part2DObjectPython::getPyObject()
 // explicit template instantiation
 template class PartExport FeaturePythonT<Part::Part2DObject>;
 }  // namespace App
+// fork edit
