@@ -120,7 +120,7 @@ bool PropertyLinkBase::isSame(const Property& other) const
     getLinks(ret, true, &subs, false);
     static_cast<const PropertyLinkBase*>(&other)->getLinks(ret2, true, &subs2, true);
 
-    return ret == ret2 && subs == subs2;
+    return   ret == ret2   &&   subs == subs2;
 }
 
 void PropertyLinkBase::unregisterElementReference()
