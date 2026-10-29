@@ -214,7 +214,7 @@ std::string PropertyLinkBase::updateLabelReference(const App::DocumentObject* pa
             return sub;
         }
     }
-    return {};
+    return std::vector<int>{}; // upstream side
 }
 
 std::vector<std::pair<Property*, std::unique_ptr<Property>>>
