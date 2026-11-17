@@ -37,6 +37,8 @@
 // actual drawing routines in Gui
 
 
+#include <chrono>
+#include <thread>
 #include <BOPAlgo_Builder.hxx>
 #include <BRepAlgo_NormalProjection.hxx>
 #include <BRepClass_FaceClassifier.hxx>
@@ -694,6 +696,8 @@ void DrawViewPart::findFacesV26_3(const std::vector<BaseGeomPtr> &goEdges)
     }
 
     const std::vector<FacePtr>& faceGeoms = geometryObject->getFaceGeometry();
+    // R109 V1 probe: widen the race window, face thread holds a reference into geometryObject
+    std::this_thread::sleep_for(std::chrono::milliseconds(150));
     if (identifyVoids()) {
         assignFaceRepresentations(faceGeoms, faces);
     }
