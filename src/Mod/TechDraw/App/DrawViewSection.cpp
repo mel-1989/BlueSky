@@ -458,6 +458,7 @@ bool DrawViewSection::isBaseValid() const
 
 void DrawViewSection::sectionExec(TopoDS_Shape& baseShape)
 {
+    waitForFaceThread();  // R109 V2 probe
     if (waitingForHlr() || waitingForCut()) {
         return;
     }

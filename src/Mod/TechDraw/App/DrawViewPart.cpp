@@ -310,6 +310,7 @@ void DrawViewPart::onChanged(const App::Property* prop)
 
 void DrawViewPart::partExec(TopoDS_Shape& shape)
 {
+    waitForFaceThread();  // R109 V2 probe
     if (waitingForHlr()) {
         //finish what we are already doing before starting a new cycle
         return;
@@ -436,6 +437,7 @@ void DrawViewPart::dropDetachedResult()
 //! continue processing after hlr thread completes
 void DrawViewPart::onHlrFinished()
 {
+    waitForFaceThread();  // R109 V2 probe
     if (!isAttachedToDocument()) {
         //the view was deleted (inside a transaction, so undo keeps it alive) while its thread ran:
         //its queued result must not run the code below on a view that has no document

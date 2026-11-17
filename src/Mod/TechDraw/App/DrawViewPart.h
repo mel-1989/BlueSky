@@ -235,6 +235,7 @@ public:
     virtual void postHlrTasks(void);
     virtual void postFaceExtractionTasks(void);
     bool waitingForFaces() const { return m_waitingForFaces; }
+    void waitForFaceThread() { if (m_faceFuture.isRunning()) { m_faceFuture.waitForFinished(); } }  // R109 V2 probe
     void waitingForFaces(bool s) { m_waitingForFaces = s; }
     bool waitingForHlr() const { return m_waitingForHlr; }
     void waitingForHlr(bool s) { m_waitingForHlr = s; }
