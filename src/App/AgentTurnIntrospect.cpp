@@ -40,57 +40,42 @@
 using namespace App;
 
 // The transaction records (Transaction::_Objects and _Earlier, TransactionObject::status,
-// _PropChangeMap and _NameInDocument) are private or protected, and Transactions.h is
-// deliberately left untouched so that the dozen files including it do not rebuild. The
-// explicit-instantiation access idiom below reads those members without editing the header:
-// the C++ standard exempts the arguments of an explicit instantiation from access checks.
-// Every use is compile-checked against the member's real type, so a change to Transactions.h
-// breaks this file's build instead of silently misreading the records.
-namespace
+// _PropChangeMap and _NameInDocument) and PropertyXLink::docName are private or protected.
+// Transaction, TransactionObject and PropertyXLink name AgentTurnAccess as a friend, and this
+// file reads the members through it. (Until 2026-12-22 this used the explicit-instantiation
+// access idiom with a deduced friend return type, which MSVC rejects with C3779.)
+namespace App
 {
 
-template<class Tag, auto Member>
-struct Steal
+struct AgentTurnAccess
 {
-    friend auto steal(Tag)
+    static const auto& earlier(const Transaction& t)
     {
-        return Member;
+        return t._Earlier;
+    }
+    static const auto& objects(const Transaction& t)
+    {
+        return t._Objects;
+    }
+    static int status(const TransactionObject& to)
+    {
+        return static_cast<int>(to.status);
+    }
+    static const std::string& nameInDocument(const TransactionObject& to)
+    {
+        return to._NameInDocument;
+    }
+    static const auto& propChangeMap(const TransactionObject& to)
+    {
+        return to._PropChangeMap;
+    }
+    static const std::string& docName(const PropertyXLink& l)
+    {
+        return l.docName;
     }
 };
 
-struct ObjectsTag
-{
-    friend auto steal(ObjectsTag);
-};
-struct EarlierTag
-{
-    friend auto steal(EarlierTag);
-};
-struct StatusTag
-{
-    friend auto steal(StatusTag);
-};
-struct PropMapTag
-{
-    friend auto steal(PropMapTag);
-};
-struct NameTag
-{
-    friend auto steal(NameTag);
-};
-struct XDocNameTag
-{
-    friend auto steal(XDocNameTag);
-};
-
-template struct Steal<ObjectsTag, &Transaction::_Objects>;
-template struct Steal<EarlierTag, &Transaction::_Earlier>;
-template struct Steal<StatusTag, &TransactionObject::status>;
-template struct Steal<PropMapTag, &TransactionObject::_PropChangeMap>;
-template struct Steal<NameTag, &TransactionObject::_NameInDocument>;
-template struct Steal<XDocNameTag, &PropertyXLink::docName>;
-
-}  // namespace
+}  // namespace App
 
 namespace
 {
@@ -138,7 +123,7 @@ bool sameFloat(const Property& old, const Property& current)
 
 void collectSegments(const Transaction* t, std::vector<const Transaction*>& out)
 {
-    for (const auto* earlier : (*t).*steal(EarlierTag {})) {
+    for (const auto* earlier : AgentTurnAccess::earlier(*t)) {
         collectSegments(earlier, out);
     }
     out.push_back(t);
@@ -153,13 +138,13 @@ const char* nameOf(const DocumentObject* obj)
 /// Fold one segment's record of an object into the accumulated one.
 void foldEntry(ObjAcc& acc, const TransactionObject* to)
 {
-    const int status = static_cast<int>(to->*steal(StatusTag {}));
+    const int status = AgentTurnAccess::status(*to);
     if (acc.first < 0) {
         acc.first = status;
     }
     if (status == Peek::kNew) {
         acc.last = status;
-        acc.removedName = to->*steal(NameTag {});
+        acc.removedName = AgentTurnAccess::nameInDocument(*to);
     }
     else if (status == Peek::kDel) {
         acc.last = status;
@@ -173,7 +158,7 @@ void foldEntry(ObjAcc& acc, const TransactionObject* to)
     // Within one segment prefer the record that carries an old value over a
     // "created" record of the same name (a dynamic property removed and re-created).
     std::map<std::string, PropAcc> local;
-    for (const auto& [id, data] : to->*steal(PropMapTag {})) {
+    for (const auto& [id, data] : AgentTurnAccess::propChangeMap(*to)) {
         (void)id;
         PropAcc p;
         p.name = data.name;
@@ -220,7 +205,7 @@ AgentTurnChangeSet buildChangeSet(Document& doc, AgentTurnState& st, const std::
     std::vector<ObjAcc> accs;
     std::unordered_map<const TransactionalObject*, std::size_t> index;
     for (const auto* seg : segs) {
-        for (const auto& info : ((*seg).*steal(ObjectsTag {})).get<0>()) {
+        for (const auto& info : AgentTurnAccess::objects(*seg).get<0>()) {
             auto [it, fresh] = index.emplace(info.first, accs.size());
             if (fresh) {
                 accs.emplace_back();
@@ -403,7 +388,7 @@ Py::Object xlinkJson(const PropertyXLink& l, bool withSubs)
             obj = n;
         }
         // A transaction's copy keeps the target document's name (empty for a link by file path).
-        doc = l.*steal(XDocNameTag {});
+        doc = AgentTurnAccess::docName(l);
         if (doc.empty()) {
             if (const char* path = l.getDocumentPath()) {
                 doc = path;

@@ -49,6 +49,7 @@ class Transaction;
 struct DocumentP;
 class TransactionObject;
 class TransactionalObject;
+struct AgentTurnAccess;
 
 
 /**
@@ -201,6 +202,7 @@ public:
     static void clearRedosOf(Document& doc, std::list<Transaction*>* detach = nullptr);
 
 private:
+    friend struct AgentTurnAccess;  // AgentTurnIntrospect.cpp reads the records
     void applyOwn(Document& Doc, bool forward);
     /// Destroy the recorded entries as the destructor does (objects removed from the document are freed).
     void releaseOwn();
@@ -299,6 +301,7 @@ public:
     void Restore(Base::XMLReader& reader) override;
 
     friend class Transaction;
+    friend struct AgentTurnAccess;  // AgentTurnIntrospect.cpp reads the records
 
 protected:
     /// The status of the transaction object.
