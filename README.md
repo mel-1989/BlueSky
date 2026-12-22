@@ -44,10 +44,10 @@ Some things are built but not in this branch yet, among them automatic drawing l
 
 ## Get it running
 
-You need a Mac with Apple Silicon, git, about 8 GB of free disk and [pixi](https://pixi.sh), which downloads the compilers and libraries for you. The build takes 20 to 40 minutes on a recent Mac.
+You need a Mac with Apple Silicon, git, about 8 GB of free disk and [pixi](https://pixi.sh), which downloads the compilers and libraries for you. The build takes 20 to 40 minutes on a recent Mac. The repository is private for now. You need a GitHub account that has been invited to it, and git will ask you to sign in when you clone.
 
 ```bash
-git clone --branch fork/main --depth 1 https://github.com/mel-1989/FreeCAD.git bluesky
+git clone --branch fork/main --depth 1 https://github.com/mel-1989/BlueSky.git bluesky
 cd bluesky
 pixi run configure-release
 pixi run build-release
@@ -65,7 +65,7 @@ FREECAD_USER_HOME="$HOME/bluesky-profile" pixi run freecad-release
 
 If you were invited to test, start with [docs/bluesky/TESTING.md](docs/bluesky/TESTING.md). It has a ten-minute first run, a list of things worth trying in each area, and what to put in a report.
 
-Report problems in the [Issues](https://github.com/mel-1989/FreeCAD/issues) of this repository, or by replying to whoever invited you. Please do not report BlueSky problems to the FreeCAD bug tracker, forum or Discord. The FreeCAD volunteers did not write this code and should not have to support it.
+Report problems in the [Issues](https://github.com/mel-1989/BlueSky/issues) of this repository, or by replying to whoever invited you. Please do not report BlueSky problems to the FreeCAD bug tracker, forum or Discord. The FreeCAD volunteers did not write this code and should not have to support it.
 
 The most useful reports say what you did, what you expected from your experience with other CAD systems, and what happened instead, with the file attached.
 

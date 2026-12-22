@@ -87,14 +87,14 @@ This is the area with the most work in it and the hardest to test automatically.
 
 ## Reporting what you find
 
-Use the [Issues](https://github.com/mel-1989/FreeCAD/issues/new/choose) of this repository and choose "BlueSky test report", or reply to whoever invited you. One problem per report is easiest to act on, but a rough list beats no report.
+Use the [Issues](https://github.com/mel-1989/BlueSky/issues/new/choose) of this repository and choose "BlueSky test report", or reply to whoever invited you. One problem per report is easiest to act on, but a rough list beats no report.
 
 A good report has:
 
 - What you did, as steps someone else can repeat.
 - What you expected. "In SOLIDWORKS the flange would stop at the bend line" is useful. Describe it in your own words. Please do not paste screenshots or text from another vendor's documentation.
 - What happened instead. A screenshot helps.
-- The file, zipped, if it is one you can share. Issues are public, so do not attach anything confidential. A small part made just to show the problem is ideal.
+- The file, zipped, if it is one you can share. Everyone invited to the repository can read the issues, so do not attach anything confidential. A small part made just to show the problem is ideal.
 - Version details: in BlueSky, Help > About FreeCAD > Copy to Clipboard, and paste the result.
 - For a crash: what you were doing, and whether it happens again when you repeat it.
 

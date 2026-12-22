@@ -49,8 +49,10 @@ cd ~/src
 ```
 
 ```bash
-git clone --branch fork/main --depth 1 https://github.com/mel-1989/FreeCAD.git bluesky
+git clone --branch fork/main --depth 1 https://github.com/mel-1989/BlueSky.git bluesky
 ```
+
+The repository is private for now. You need a GitHub account that has been invited to it, and git will ask you to sign in when you clone. If the clone fails with "repository not found", the account you signed in with has not been invited yet.
 
 ```bash
 cd bluesky
@@ -134,7 +136,7 @@ pixi keeps a download cache that other projects can share. To free that as well,
 | BlueSky starts with your FreeCAD settings, or FreeCAD now behaves oddly | You started it without `FREECAD_USER_HOME`. Use the full line from step 5 |
 | It crashes at startup after changing preferences | Start once with a fresh profile: use a different folder name in `FREECAD_USER_HOME` |
 
-If none of this helps, open an [issue](https://github.com/mel-1989/FreeCAD/issues) with the last 50 lines of the terminal output and the output of `pixi info`.
+If none of this helps, open an [issue](https://github.com/mel-1989/BlueSky/issues) with the last 50 lines of the terminal output and the output of `pixi info`.
 
 ## Other platforms
 
