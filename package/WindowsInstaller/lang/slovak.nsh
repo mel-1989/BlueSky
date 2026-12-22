@@ -1,5 +1,5 @@
 ﻿/*
-FreeCAD Installer Language File
+BlueSky Installer Language File
 Language: Slovak
 */
 
@@ -16,27 +16,27 @@ ${LangFileString} TEXT_FINISH_WEBSITE "Navštívte freecad.org pre posledné nov
 ${LangFileString} SecFileAssocTitle "Asociácie súborov"
 ${LangFileString} SecDesktopTitle "Ikona pracovnej plochy"
 
-${LangFileString} SecCoreDescription "Súbory FreeCADu."
-${LangFileString} SecFileAssocDescription "Súbory s rozšírením .FCStd sa automaticky otvárajú v FreeCADe."
-${LangFileString} SecDesktopDescription "Ikona FreeCADa na pracovnej ploche."
+${LangFileString} SecCoreDescription "Súbory BlueSkyu."
+${LangFileString} SecFileAssocDescription "Súbory s rozšírením .FCStd sa automaticky otvárajú v BlueSkye."
+${LangFileString} SecDesktopDescription "Ikona BlueSkya na pracovnej ploche."
 
-${LangFileString} AlreadyInstalled "FreeCAD ${APP_SERIES_KEY2} je už inštalovaný!$\r$\n\
-				Napriek tomu chcete inštalovať FreeCAD ponad existujúcu verziu?"
-${LangFileString} NewerInstalled "Pokúšate sa inštalovať verziu FreeCADu ktorá je staršia ako tá ktorá je inštalovaná.$\r$\n\
-				  Keď to naozaj chcete, odinštalujte najprv existujúci FreeCAD $OldVersionNumber."
+${LangFileString} AlreadyInstalled "BlueSky ${APP_SERIES_KEY2} je už inštalovaný!$\r$\n\
+				Napriek tomu chcete inštalovať BlueSky ponad existujúcu verziu?"
+${LangFileString} NewerInstalled "Pokúšate sa inštalovať verziu BlueSkyu ktorá je staršia ako tá ktorá je inštalovaná.$\r$\n\
+				  Keď to naozaj chcete, odinštalujte najprv existujúci BlueSky $OldVersionNumber."
 
-${LangFileString} FinishPageRun "Spustiť FreeCAD"
+${LangFileString} FinishPageRun "Spustiť BlueSky"
 
-${LangFileString} UnNotInRegistryLabel "Nemôžem nájsť FreeCAD v registre.$\r$\n\
+${LangFileString} UnNotInRegistryLabel "Nemôžem nájsť BlueSky v registre.$\r$\n\
 					Skratky na pracovnej ploche a v štartovacom Menu sa nedajú odstrániť."
-${LangFileString} UnInstallRunning "Najprv treba zavrieť FreeCAD!"
-${LangFileString} UnNotAdminLabel "Pre odinštaláciu FreeCAD potrebujete administrátorské práva!"
-${LangFileString} UnReallyRemoveLabel "Ste si istý, že chcete kompletne odinštalovať FreeCAD a všetky jeho súčiastky?"
-${LangFileString} UnFreeCADPreferencesTitle 'FreeCADove užívateľské nastavenia'
+${LangFileString} UnInstallRunning "Najprv treba zavrieť BlueSky!"
+${LangFileString} UnNotAdminLabel "Pre odinštaláciu BlueSky potrebujete administrátorské práva!"
+${LangFileString} UnReallyRemoveLabel "Ste si istý, že chcete kompletne odinštalovať BlueSky a všetky jeho súčiastky?"
+${LangFileString} UnFreeCADPreferencesTitle 'BlueSkyove užívateľské nastavenia'
 
-${LangFileString} SecUnPreferencesDescription 'Odstráni konfiguračný adresár FreeCADu $\r$\n\
+${LangFileString} SecUnPreferencesDescription 'Odstráni konfiguračný adresár BlueSkyu $\r$\n\
 						$\"$AppPre\username\$\r$\n\
 						$AppSuff\$\r$\n\
 						${APP_DIR_USERDATA}$\")$\r$\n\
 						pre všetkých užívateľov (keď máte administrátorské práva).'
-${LangFileString} SecUnProgramFilesDescription "Odinštaluj FreeCAD a všetky jeho súčiastky."
+${LangFileString} SecUnProgramFilesDescription "Odinštaluj BlueSky a všetky jeho súčiastky."

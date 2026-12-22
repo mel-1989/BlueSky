@@ -22,19 +22,20 @@ Configuration and variables of FreeCAD installer
 !define APP_DIR_REGKEY "Software\Microsoft\Windows\CurrentVersion\App Paths\${APP_NAME}.exe"
 !define APP_DIR "${APP_NAME} ${APP_SERIES_NAME}"
 # Fixme: FC should use different preferences folder for every release
-!define APP_DIR_USERDATA ${APP_NAME}
+# The program keeps its settings under its executable name, not the product name
+!define APP_DIR_USERDATA ${APP_EXE_NAME}
 #!define APP_DIR_USERDATA "${APP_NAME}${APP_VERSION_MAJOR}.${APP_VERSION_MINOR}"
 !define APP_SHORTCUT_INFO "${APP_NAME} - Your Own 3D Parametric Modeler"
 !define APP_INFO "Install/Uninstall ${APP_NAME}"
-!define APP_WEBPAGE "https://www.freecad.org/"
+!define APP_WEBPAGE "https://github.com/mel-1989/BlueSky"
 !define APP_WEBPAGE_INFO "${APP_NAME} Website"
-!define APP_WIKI "https://wiki.freecad.org/Main_Page"
-!define APP_WIKI_INFO "${APP_NAME} Wiki"
-!define APP_COPYRIGHT "${APP_NAME} is Copyright © 2001-${COPYRIGHT_YEAR} by the ${APP_NAME} Team"
+!define APP_WIKI "https://github.com/mel-1989/BlueSky/tree/fork/main/docs/bluesky"
+!define APP_WIKI_INFO "${APP_NAME} Guides"
+!define APP_COPYRIGHT "${APP_NAME} is built on FreeCAD, Copyright © 2001-${COPYRIGHT_YEAR} by the FreeCAD Team"
 
-!define APP_RUN "bin\${APP_NAME}.exe"
-!define BIN_FREECAD "${APP_NAME}.exe"
-!define BIN_FREECADCMD "${APP_NAME}cmd.exe"
+!define APP_RUN "bin\${APP_EXE_NAME}.exe"
+!define BIN_FREECAD "${APP_EXE_NAME}.exe"
+!define BIN_FREECADCMD "${APP_EXE_NAME}cmd.exe"
 
 !define APP_REGKEY "SOFTWARE\${APP_NAME}${APP_SERIES_KEY}" # like "FreeCAD0180"
 !define APP_REGKEY_SETUP "${APP_REGKEY}\Setup"

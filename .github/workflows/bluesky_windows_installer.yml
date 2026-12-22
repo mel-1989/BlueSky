@@ -16,7 +16,7 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 340
     env:
-      BUILD_TAG: BlueSky-test-2026.12.22
+      BUILD_TAG: test-2026.12.22
       TARGET_PLATFORM: win-64
     steps:
     - name: Set platform environment variables

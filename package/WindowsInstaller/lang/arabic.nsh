@@ -1,5 +1,5 @@
 ﻿/*
-FreeCAD Installer Language File
+BlueSky Installer Language File
 Language: Arabic
 */
 
@@ -34,7 +34,7 @@ ${LangFileString} UnNotAdminLabel "يجب أن يكون لديك صلاحيات 
 ${LangFileString} UnReallyRemoveLabel "هل ترغب بإزالة ليك مع كل مكوناته؟"
 ${LangFileString} UnFreeCADPreferencesTitle 'تفضيلات مستخدم ليك'
 
-${LangFileString} SecUnPreferencesDescription 'حذف FreeCAD$\'s ضبط$\r$\n\
+${LangFileString} SecUnPreferencesDescription 'حذف BlueSky$\'s ضبط$\r$\n\
 						(مجلد $\"$AppPre\username\$\r$\n\
 						$AppSuff\$\r$\n\
 						${APP_DIR_USERDATA}$\")$\r$\n\
