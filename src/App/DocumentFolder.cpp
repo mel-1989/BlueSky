@@ -62,7 +62,9 @@ fs::path toPath(const std::string& utf8)
 std::string fromPath(const fs::path& path)
 {
 #ifdef FC_OS_WIN32
-    return path.generic_u8string();
+    // generic_u8string() is a std::u8string under C++20 (MSVC error C2440); copy its bytes
+    const auto u8 = path.generic_u8string();
+    return std::string(u8.begin(), u8.end());
 #else
     return path.generic_string();
 #endif

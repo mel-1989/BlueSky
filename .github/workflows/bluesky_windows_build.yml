@@ -29,7 +29,8 @@ jobs:
       run: pixi run configure-release
 
     - name: CMake Build
-      run: pixi run build-release
+      # -k 0: keep going after an error, so one run lists every file that fails to compile
+      run: pixi run cmake --build build/release -- -k 0
 
     - name: Version
       run: build/release/bin/FreeCADCmd --version
