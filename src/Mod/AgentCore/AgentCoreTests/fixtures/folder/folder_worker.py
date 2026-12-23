@@ -27,8 +27,8 @@ SKIP_PROPS = {"_ElementMapVersion"}
 # A Python proxy's state is whatever its class makes of it on load (ArchStructure reorders its
 # serialised list), identical in the zip path; nothing the file format decides.
 SKIP_PROPS |= {"Proxy"}
-# A path into the document's transient directory (FreeCAD_Doc_<uuid>_<hash>_<pid>) changes per run
-TRANSIENT_DIR = re.compile(r"FreeCAD_Doc_[0-9a-f-]+_[0-9a-f]+_\d+")
+# A path into the document's transient directory (<ExeName>_Doc_<uuid>_<hash>_<pid>, so BlueSky_Doc_... since the rename) changes per run
+TRANSIENT_DIR = re.compile(r"[A-Za-z]+_Doc_[0-9a-f-]+_[0-9a-f]+_\d+")
 
 
 def tree(path):
