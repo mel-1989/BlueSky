@@ -28,6 +28,9 @@ cp -a ${conda_env}/Library/bin/*.dll ${copy_dir}/bin
 # Copy FreeCAD build
 cp -a ${conda_env}/Library/bin/freecad* ${copy_dir}/bin
 cp -a ${conda_env}/Library/bin/FreeCAD* ${copy_dir}/bin
+# BlueSky: the two programs carry the product name
+mv ${copy_dir}/bin/freecad.exe ${copy_dir}/bin/BlueSky.exe
+mv ${copy_dir}/bin/freecadcmd.exe ${copy_dir}/bin/BlueSkyCmd.exe
 cp -a ${conda_env}/Library/data ${copy_dir}/data
 cp -a ${conda_env}/Library/Ext ${copy_dir}/Ext
 cp -a ${conda_env}/Library/lib ${copy_dir}/lib
@@ -124,7 +127,7 @@ if [[ "${WINDOWS_SIGN_RELEASE:-0}" == "1" ]]; then
     done
 
     # Manually check the important one!
-    signtool verify -pa "$SIGN_DIR/bin/FreeCAD.exe"
+    signtool verify -pa "$SIGN_DIR/bin/BlueSky.exe"
 
     unsigned=0
     for f in "${BINARIES[@]}"; do
@@ -147,13 +150,13 @@ else
 fi
 
 echo "Running FreeCAD command-line smoke test..."
-if ! "$SIGN_DIR/bin/freecadcmd.exe" --safe-mode --version; then
+if ! "$SIGN_DIR/bin/BlueSkyCmd.exe" --safe-mode --version; then
   echo "FreeCAD command-line smoke test failed; the Windows bundle cannot start."
   exit 1
 fi
 
 echo "Running FreeCAD bundled Pivy smoke test..."
-if ! "$SIGN_DIR/bin/freecadcmd.exe" --safe-mode --console "import pivy; from pivy import coin; print(pivy.__file__); print(coin.SoDB.getVersion())"; then
+if ! "$SIGN_DIR/bin/BlueSkyCmd.exe" --safe-mode --console "import pivy; from pivy import coin; print(pivy.__file__); print(coin.SoDB.getVersion())"; then
   echo "FreeCAD bundled Pivy smoke test failed; the Windows bundle cannot import the bundled Coin/Pivy runtime."
   exit 1
 fi

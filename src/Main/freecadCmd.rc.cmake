@@ -20,12 +20,12 @@ BEGIN
     BEGIN
         BLOCK "040904b0" // 409 stands for US English
         BEGIN
-            VALUE "CompanyName", "${PROJECT_NAME} Team"
-            VALUE "FileDescription", "${PROJECT_NAME} command line executable"
-            VALUE "InternalName", "FreeCADCmd.exe"
+            VALUE "CompanyName", "BlueSky"
+            VALUE "FileDescription", "BlueSky command line executable"
+            VALUE "InternalName", "BlueSkyCmd.exe"
             VALUE "LegalCopyright", "Copyright (C) 2022"
-            VALUE "OriginalFilename", "FreeCADCmd.exe"
-            VALUE "ProductName", "${PROJECT_NAME}"
+            VALUE "OriginalFilename", "BlueSkyCmd.exe"
+            VALUE "ProductName", "BlueSky"
             VALUE "ProductVersion", "${PACKAGE_VERSION}${PACKAGE_VERSION_SUFFIX}"
         END
     END
