@@ -437,7 +437,7 @@ QPixmap SplashScreen::splashImage()
             const QFontMetricsF numberMetrics(numberFont);
             const QRectF numberBounds = numberMetrics.boundingRect(versionText);
             // Match the version line to the wordmark geometry in freecadsplash.svg.
-            constexpr qreal versionRight = 418;
+            constexpr qreal versionRight = 389;
             constexpr qreal versionBaseline = 158;
             const qreal numberPosition = versionRight - numberBounds.right();
             painter.setFont(numberFont);
