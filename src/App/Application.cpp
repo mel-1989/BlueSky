@@ -3173,6 +3173,14 @@ std::string Application::getUserParameterTemplatePath()
         if (fi.exists()) {
             return path.toStdString();
         }
+        // BlueSky: a relative path may also name a file in the resource folder
+        const QFileInfo inResources(
+            QDir(QString::fromStdString(getResourceDir())),
+            QString::fromUtf8(it->second.c_str())
+        );
+        if (QDir(QString::fromUtf8(it->second.c_str())).isRelative() && inResources.exists()) {
+            return inResources.absoluteFilePath().toStdString();
+        }
     }
     return {};
 }

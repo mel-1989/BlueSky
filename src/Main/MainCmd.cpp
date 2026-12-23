@@ -76,6 +76,9 @@ int main(int argc, char** argv)
     App::Application::Config()["ExeName"] = "BlueSky";
     App::Application::Config()["ExeVendor"] = "BlueSky";
     App::Application::Config()["AppDataSkipVendor"] = "true";
+    // BlueSky starts in the Open Sky look: its preference pack is the first settings file
+    App::Application::Config()["UserParameterTemplate"]
+        = "Gui/PreferencePacks/Open Sky/Open Sky.cfg";
 
     // set the banner (for logging and console)
     App::Application::Config()["CopyrightInfo"] = sBanner;
