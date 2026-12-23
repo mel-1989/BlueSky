@@ -14,7 +14,7 @@ Most of the code that differs from FreeCAD was written by AI agents working unde
 | Stage | Early testing with a small group. No stable release yet |
 | Based on | FreeCAD 27.1 development branch, with upstream changes up to 2026-12-16 merged in |
 | Size of the fork | About 1,000 commits on top of FreeCAD, 111 new commands, 5 new workbenches |
-| Tested on | macOS on Apple Silicon. Linux and Windows build recipes exist but have not been tried with this fork |
+| Tested on | macOS on Apple Silicon. A Windows installer builds and passes its start-up checks but has not been used by anyone yet; Linux has not been tried |
 | Installers | None yet. You build it from source with four commands ([Install](docs/bluesky/INSTALL.md)) |
 | Name in the app | Still "FreeCAD" in the window title, the About box and the settings folder. The rename has only reached the documents so far |
 | Licence | LGPL-2.1-or-later, the same as FreeCAD |
@@ -37,7 +37,7 @@ The full list, with the menu name of every new command, is in [docs/bluesky/FEAT
 | PMI and STEP | Author 3D annotations (PMI) on a part, and exchange them through STEP AP242, which is now the default STEP schema |
 | PDM (new workbench) | A vault with check-out and check-in, revisions, where-used and lifecycle states, and a save format made of text files that git can compare |
 | Everywhere | A command palette (Ctrl+Shift+K) that searches every command, plainer error messages, and faster handling of large assemblies |
-| Look | Two optional themes, Open Sky and Open Sky Dusk. The stock FreeCAD themes are unchanged and remain the default |
+| Look | BlueSky's own name, icon and look: it starts in the Open Sky theme on first run, with a darker variant, Open Sky Dusk. The stock Light and Dark themes are unchanged and one click away |
 | For AI agents | A built-in MCP server, and a review panel where a person accepts or rejects what an agent changed, as one undo step |
 
 Some things are built but not in this branch yet, among them automatic drawing layout and balloons, and a static stress study in one call. They are listed at the end of [FEATURES.md](docs/bluesky/FEATURES.md) so that nobody goes looking for them.

@@ -84,7 +84,7 @@ FREECAD_USER_HOME="$HOME/bluesky-profile" pixi run freecad-release
 
 The first part of that line gives BlueSky its own folder for settings and recent files. Without it, BlueSky shares the settings of any FreeCAD you have installed, and each may change the other's preferences. Keep using the same line every time you start it.
 
-The window title and the About box say FreeCAD 27.1 (development). That is expected for now. To confirm you are running BlueSky, press Ctrl+Shift+K: a command palette opens, which stock FreeCAD does not have. The workbench selector also lists Sheet Metal, Weldment, Routing and PDM.
+The window title and the About box say BlueSky 27.1 (development), and a first start opens in the Open Sky look. Press Ctrl+Shift+K to open the command palette, which stock FreeCAD does not have. The workbench selector also lists Sheet Metal, Weldment, Routing and PDM. The program files keep FreeCAD's names on macOS and Linux (`FreeCAD`, `FreeCADCmd`); on Windows the installer puts in `BlueSky.exe`.
 
 To check the build without opening a window:
 
@@ -140,6 +140,6 @@ If none of this helps, open an [issue](https://github.com/mel-1989/BlueSky/issue
 
 ## Other platforms
 
-The build recipe comes from FreeCAD and covers Intel Macs, Linux (x86-64 and ARM) and Windows, with the same commands. BlueSky itself has only been built and tested on Apple Silicon Macs so far. The automated builds on other systems are not switched on yet, so on any other platform you would be the first to try. If you do, please say how it went, whether it worked or not.
+The build recipe comes from FreeCAD and covers Intel Macs, Linux (x86-64 and ARM) and Windows, with the same commands. BlueSky is built and tested on Apple Silicon Macs. On Windows it compiles, and an installer (`BlueSky_<version>-Windows-x86_64-installer.exe`) has been made by the workflow in `.github/workflows/bluesky_windows_installer.yml`; the build's own start-up checks pass, but nobody has yet worked in it on a Windows computer. The installer is not signed, so Windows shows "Windows protected your PC": choose More info, then Run anyway. Ask the person who invited you for the file. Intel Macs and Linux have not been tried, so there you would be the first. Whatever you try, please say how it went, whether it worked or not.
 
-On Windows, FreeCAD's build needs Microsoft's C++ build tools first. See the FreeCAD [Developers Handbook](https://freecad.github.io/DevelopersHandbook/gettingstarted/) for the prerequisites on each system.
+To build on Windows yourself, FreeCAD's build needs Microsoft's C++ build tools first. See the FreeCAD [Developers Handbook](https://freecad.github.io/DevelopersHandbook/gettingstarted/) for the prerequisites on each system.
