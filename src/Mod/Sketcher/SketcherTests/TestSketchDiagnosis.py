@@ -23,6 +23,7 @@
 
 """Tests for SketcherDiagnosis (G10 slice 1, acceptance checks 1 to 7)."""
 
+import os
 import io
 import json
 import time
@@ -38,7 +39,10 @@ from SketcherTests import SketchDiagnosisCorpus as Corpus
 
 MOVE_TOLERANCE = 1e-9
 CULPRIT_RATE_MIN = 0.80
-PLANTED_TIME_LIMIT = 20.0
+# Wall-clock guard for the 1,000-constraint case: 20 s on a machine with a free core. The time is one thread of solver
+# work, so it stretches when other jobs hold the cores (run 172: 22 to 26 s at a load average of 13 to 17 on 10 cores,
+# on a Sketcher build identical to the one that passed). SKETCH_PLANTED_TIME_LIMIT raises the limit for such a run; say so in the run note.
+PLANTED_TIME_LIMIT = float(os.environ.get("SKETCH_PLANTED_TIME_LIMIT", "20.0"))
 
 
 def _scratch_copy(sketch):
