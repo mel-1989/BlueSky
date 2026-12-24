@@ -15,6 +15,7 @@ import unittest
 import FreeCAD as App
 import Import
 import Part
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 PREF = App.ParamGet("User parameter:BaseApp/Preferences/Mod/Part/STEP")
 REL = 1e-9
@@ -813,7 +814,7 @@ class TestOlderDerivedUnits(StepValidationCase):
         self.write_text(q, self.text(q).replace("DATA;", "DATA;\n" + filler, 1))
         start = time.perf_counter()
         self.assertEqual(self.parts(q)[0]["verdict"], "agree")
-        self.assertLess(time.perf_counter() - start, 20.0)
+        self.assertLess(time.perf_counter() - start, 20.0 * _TIME_SCALE)
 
 
 class TestImportBehaviour(StepValidationCase):

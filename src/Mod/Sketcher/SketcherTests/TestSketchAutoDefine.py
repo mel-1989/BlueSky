@@ -47,6 +47,7 @@ import SketcherAutoDefine as AD
 from SketcherTests import SketchAutoDefineCorpus as Corpus
 from SketcherTests import SketchAutoDefineOracle as O
 from SketcherTests import SketchAutoDefineRun as Run
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 V = FreeCAD.Vector
 
@@ -538,7 +539,7 @@ class TestSketchAutoDefine(unittest.TestCase):
                 self.stats["seconds/%d" % n] = dt
                 self.assertEqual(problems, [])
                 self.assertTrue(res["candidates"], res["unclosed"])
-                self.assertLess(dt, SPEED_LIMIT)
+                self.assertLess(dt, SPEED_LIMIT * _TIME_SCALE)
             finally:
                 self.doc.removeObject(sk.Name)
 

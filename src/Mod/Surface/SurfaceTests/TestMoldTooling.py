@@ -36,6 +36,7 @@ import Part
 
 import MoldAnalysis as MA
 import MoldTooling as MT
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 V = FreeCAD.Vector
 Z = V(0, 0, 1)
@@ -320,10 +321,10 @@ class TestMoldTooling(unittest.TestCase):
     def test_split_speed(self):
         t = time.time()
         MT.split_block(_icup(), Z)
-        self.assertLess(time.time() - t, 3.0)
+        self.assertLess(time.time() - t, 3.0 * _TIME_SCALE)
         t = time.time()
         MT.split_block(_holed([(3, 8, 8), (2, 22, 8), (1.5, 15, 22)]), Z)
-        self.assertLess(time.time() - t, 10.0)
+        self.assertLess(time.time() - t, 10.0 * _TIME_SCALE)
 
     # -- guards (one test per mutant of the frozen list) --------------------
 

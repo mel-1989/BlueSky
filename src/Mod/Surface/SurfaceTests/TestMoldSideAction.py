@@ -34,6 +34,7 @@ import FreeCAD
 import Part
 
 import MoldSideAction as MS
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 V = FreeCAD.Vector
 Z = V(0, 0, 1)
@@ -282,7 +283,7 @@ class TestMoldSideAction(unittest.TestCase):
             self.assertAlmostEqual(d.dot(Z), 0.0, delta=1e-9)
             self.assertAlmostEqual(d.Length, 1.0, delta=1e-9)
         self.assertEqual(g["free"], [])
-        self.assertLess(self.groove_time, 20.0)
+        self.assertLess(self.groove_time, 20.0 * _TIME_SCALE)
 
     def test_turned_groove_still_a_lifter(self):
         g = self._only(_turned(_groove_cup()))

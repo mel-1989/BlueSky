@@ -15,6 +15,7 @@ import Part
 import Sketcher
 
 import PartDesignLibrary as PL
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 V = FreeCAD.Vector
 TOL = 1e-6
@@ -199,7 +200,7 @@ class TestLibraryFeature(Builders, unittest.TestCase):
     def put(self, path, body, box, normal=(0, 0, 1), **kw):
         t = time.time()
         out = PL.insertLibrary(body, path, picks={"face1": (box, face_of(box, normal))}, **kw)
-        self.assertLess(time.time() - t, LIMIT)
+        self.assertLess(time.time() - t, LIMIT * _TIME_SCALE)
         return out
 
     def check(self, body, volume, tol=TOL):
@@ -223,7 +224,7 @@ class TestLibraryFeature(Builders, unittest.TestCase):
         started = time.time()
         with self.assertRaises(ValueError) as cm:
             PL.insertLibrary(body, *args, **kw)
-        self.assertLess(time.time() - started, LIMIT)
+        self.assertLess(time.time() - started, LIMIT * _TIME_SCALE)
         for part in ([message] if isinstance(message, str) else message):
             self.assertIn(part, str(cm.exception))
         self.assertEqual(self.state(body), before)

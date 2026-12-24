@@ -16,6 +16,7 @@ import unittest
 
 import FreeCAD as App
 import Part
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 SCRIPT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "translate.py")
 FAULT = "FREECAD_TRANSLATE_TEST_FAULT"
@@ -219,7 +220,7 @@ class BatchTranslateCase(unittest.TestCase):
         done, seconds = self.run_batch("to=step", "out=" + self.out, "report=" + report, "timeout=4",
                                        self.box, self.cyl, fault="hang:box")
         self.assertEqual(done.returncode, 1, done.stdout)
-        self.assertLess(seconds, 60)
+        self.assertLess(seconds, 60 * _TIME_SCALE)
         entries = {os.path.basename(e["input"]): e for e in self.report()["files"]}
         self.assertEqual(entries["box.brep"]["status"], "timeout")
         self.assertEqual(entries["cyl.brep"]["status"], "ok")
@@ -267,7 +268,7 @@ class BatchTranslateCase(unittest.TestCase):
         done, seconds = self.run_batch("to=step", "out=" + self.out, "report=" + report, "timeout=4",
                                        self.box, self.cyl, fault="deaf:box")
         self.assertEqual(done.returncode, 1, done.stdout)
-        self.assertLess(seconds, 60)
+        self.assertLess(seconds, 60 * _TIME_SCALE)
         entries = {os.path.basename(e["input"]): e for e in self.report()["files"]}
         self.assertEqual(entries["box.brep"]["status"], "timeout")
         self.assertEqual(entries["cyl.brep"]["status"], "ok")

@@ -20,6 +20,7 @@ import RoutingViewProviders as VP
 from RoutingGuiTests import fixture as F
 from RoutingGuiTests.test_panels import Base
 from RoutingTests.testHarness import t6, y8
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 V = FreeCAD.Vector
 
@@ -52,7 +53,7 @@ class TestGuiMake(Base):
             h = Routing.makeHarness(model, self.doc, name="H")
             t0 = time.time()
             made = Routing.makeNailboard(h, self.doc, name="N")
-            self.assertLess(time.time() - t0, 10.0)
+            self.assertLess(time.time() - t0, 10.0 * _TIME_SCALE)
             layout = Routing.flatten(model)
             self.assertEqual(len(made["dimensions"]), len(layout["segments"]))
             for dim, seg in zip(made["dimensions"], layout["segments"]):
@@ -89,7 +90,7 @@ class TestGuiMake(Base):
             t0 = time.time()
             with self.assertRaises(Routing.RoutingError):
                 Nailboard._waiting(never)
-            self.assertLess(time.time() - t0, 5.0)
+            self.assertLess(time.time() - t0, 5.0 * _TIME_SCALE)
             self.assertGreater(len(calls), 3)
         finally:
             Nailboard.VIEW_WAIT_S = old
@@ -110,7 +111,7 @@ class TestExports(Base):
                 path = os.path.join(self.tmp, "%s.%s" % (key, kind))
                 t0 = time.time()
                 getattr(Routing, "export_nailboard_" + kind)(self.made[key], path)
-                self.assertLess(time.time() - t0, 10.0)
+                self.assertLess(time.time() - t0, 10.0 * _TIME_SCALE)
                 self.assertGreater(os.path.getsize(path), 0)
                 self.assertEqual(page_views(self.doc), [], "a view the export opened is closed again")
         with open(os.path.join(self.tmp, "page.svg"), encoding="utf-8") as fh:

@@ -15,6 +15,7 @@ import Part
 import Sketcher
 
 import PartDesignConfigurations as PC
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 V = FreeCAD.Vector
 LIMIT = 30.0
@@ -191,7 +192,7 @@ class TestConfigurations(unittest.TestCase):
     def tearDown(self):
         FreeCAD.closeDocument(self.doc.Name)
         shutil.rmtree(self.dir, ignore_errors=True)
-        self.assertLess(time.time() - self.t0, LIMIT)
+        self.assertLess(time.time() - self.t0, LIMIT * _TIME_SCALE)
 
     # -- helpers ----------------------------------------------------------------------------
     def model(self, lengths=False, **kw):

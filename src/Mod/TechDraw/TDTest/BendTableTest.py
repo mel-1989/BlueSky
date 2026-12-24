@@ -21,6 +21,7 @@ from FreeCAD import Vector as V
 import BendTable as BT
 import HoleTable as HT
 import PartsList as PL
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 A4 = os.path.join("ISO5457-minimal", "A4", "landscape", "A4_Landscape_ISO5457_minimal.svg")
 DEG = "°"
@@ -411,7 +412,7 @@ class BendTableTest(unittest.TestCase):
                 fn(b)
                 t0 = time.time()
                 b.doc.recompute()
-                self.assertLess(time.time() - t0, 1.0, (prefix, name))
+                self.assertLess(time.time() - t0, 1.0 * _TIME_SCALE, (prefix, name))
                 done.append((name, fn))
                 snap = b.snapshot()
                 fresh = self.fresh_snapshot(prefix, done)
@@ -640,6 +641,6 @@ class BendTableTest(unittest.TestCase):
             t0 = time.time()
             BT.make(b.page, b.view)
             b.doc.recompute()
-            self.assertLess(time.time() - t0, 1.0, name)
+            self.assertLess(time.time() - t0, 1.0 * _TIME_SCALE, name)
             b.close()
             self.built.remove(b)

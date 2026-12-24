@@ -11,6 +11,7 @@ import unittest
 
 from AgentCore import verify
 from AgentCoreTests.fixtures.verify.verify_common import builders
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 
 class TestPool(unittest.TestCase):
@@ -93,7 +94,7 @@ class TestPool(unittest.TestCase):
     def test_timeout_kills_worker_and_pool_survives(self):
         t0 = time.time()
         out = self.pool.run(self.paths["box"], [{"check": "_selftest_sleep", "seconds": 30, "timeout": 2}])
-        self.assertLess(time.time() - t0, 15)
+        self.assertLess(time.time() - t0, 15 * _TIME_SCALE)
         self.assertEqual(out["status"], "timeout")
         self.assertEqual(out["results"][0]["details"]["timeout_s"], 2.0)
         self.assertEqual(self.pool.live_pids(), [])

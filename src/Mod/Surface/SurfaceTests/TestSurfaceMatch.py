@@ -21,6 +21,7 @@ import Part
 import SurfaceAnalysis as SA
 import SurfaceMatch as SM
 import SurfacePoleEdit as PE
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 V = FreeCAD.Vector
 
@@ -551,8 +552,8 @@ class TestMatchUsable(unittest.TestCase):
         face, edge = plane_target(30.0, V(0, 0, -2.0))
         t = time.time()
         SM.matchSurface(flat_source(), "V0", face, edge, 2)
-        self.assertLess(time.time() - t, 3.0)
+        self.assertLess(time.time() - t, 3.0 * _TIME_SCALE)
         face, edge = freeform_target()
         t = time.time()
         SM.matchSurface(free_source(), "V0", face, edge, 2)
-        self.assertLess(time.time() - t, 30.0)
+        self.assertLess(time.time() - t, 30.0 * _TIME_SCALE)

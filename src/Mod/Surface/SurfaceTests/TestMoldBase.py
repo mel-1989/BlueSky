@@ -36,6 +36,7 @@ import Part
 
 import MoldBase as MB
 import MoldTooling as MT
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 V = FreeCAD.Vector
 Z = V(0, 0, 1)
@@ -165,7 +166,7 @@ class TestMoldBase(unittest.TestCase):
         self.assertAlmostEqual(r["rail_height"], 55.0, delta=1e-6)
         self.assertEqual(r["plate_size"], 156)
         self.assertEqual(len(r["ejector_pins"]), 4)
-        self.assertLess(self.build_time, 2.0)
+        self.assertLess(self.build_time, 2.0 * _TIME_SCALE)
         self.assertEqual(list(r["plates"]), list(MB._PLATE_ORDER))
         for s in list(r["plates"].values()) + r["pillars"] + r["bushes"] + r["return_pins"] + r["ejector_pins"]:
             self.assertTrue(s.isValid())

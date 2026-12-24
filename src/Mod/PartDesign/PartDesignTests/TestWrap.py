@@ -16,6 +16,7 @@ import Part
 import Sketcher
 
 import PartDesignWrap as W
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 V = FreeCAD.Vector
 R0 = 20.0
@@ -129,7 +130,7 @@ class TestWrap(Fixture, unittest.TestCase):
         self.t0 = time.time()
 
     def tearDown(self):
-        self.assertLess(time.time() - self.t0, LIMIT)
+        self.assertLess(time.time() - self.t0, LIMIT * _TIME_SCALE)
 
     # -- W1 -----------------------------------------------------------------------------------
     def test_w1_rectangle_raise_and_engrave(self):

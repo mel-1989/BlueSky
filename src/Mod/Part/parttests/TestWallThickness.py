@@ -4,6 +4,7 @@ import unittest
 
 import FreeCAD as App
 import Part
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 V = App.Vector
 TOL = 1e-6
@@ -271,7 +272,7 @@ class TestWallThickness(unittest.TestCase):
         sph = Part.makeSphere(10).cut(Part.makeSphere(8, V(1, 0, 0)))
         r = self.measure(sph, samples=5000, timeBudget=0.3)
         self.assertFalse(r["complete"])
-        self.assertLess(r["elapsed_s"], 0.3 + 0.5)
+        self.assertLess(r["elapsed_s"], (0.3 + 0.5) * _TIME_SCALE)
         # huge sample counts are clamped rather than exhausting memory
         r = self.measure(Part.makeBox(1, 1, 1), samples=2**30, timeBudget=1.0)
         self.assertIn("rays", r)

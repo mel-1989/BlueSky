@@ -15,6 +15,7 @@ import Part
 
 import PartDesignFeatures as PF
 from PartDesignTests.TestFeatureDepth import FeatureCase
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 V = FreeCAD.Vector
 TOL = 0.001
@@ -126,7 +127,7 @@ class TestBoundary(FeatureCase):
     def make(self, body, profiles, guides, **kw):
         t = time.time()
         fp = PF.makeBoundary(body, profiles, guides, **kw)
-        self.assertLess(time.time() - t, LIMIT)
+        self.assertLess(time.time() - t, LIMIT * _TIME_SCALE)
         return fp
 
     # ---- B1 to B4: straight
@@ -492,7 +493,7 @@ class TestBoundary(FeatureCase):
         t = time.time()
         fp.touch()
         self.doc.recompute()
-        self.assertLess(time.time() - t, LIMIT)
+        self.assertLess(time.time() - t, LIMIT * _TIME_SCALE)
         self.good(fp)
 
     def test_many_guides_on_a_circle(self):

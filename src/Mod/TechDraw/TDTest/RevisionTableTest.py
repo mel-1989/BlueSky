@@ -18,6 +18,7 @@ import FreeCAD as App
 import HoleTable as HT
 import PartsList as PL
 import RevisionTable as RT
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 T = os.path.join(App.getResourceDir(), "Mod", "TechDraw", "Templates")
 
@@ -195,7 +196,7 @@ class RevisionTableTest(unittest.TestCase):
         v.X, v.Y = 150.0, 100.0
         t0 = time.time()
         RT.add(page, "A", "First", "2026-01-02", "MS")
-        self.assertLess(time.time() - t0, 0.5)
+        self.assertLess(time.time() - t0, 0.5 * _TIME_SCALE)
         self.assertAlmostEqual(v.X.Value, 150.0, delta=1e-6)
         self.assertAlmostEqual(v.Y.Value, 100.0, delta=1e-6)
 

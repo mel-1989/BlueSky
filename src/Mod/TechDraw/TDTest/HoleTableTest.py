@@ -18,6 +18,7 @@ import Part
 from FreeCAD import Vector as V
 
 import HoleTable as HT
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 A4 = os.path.join("ISO5457-minimal", "A4", "landscape", "A4_Landscape_ISO5457_minimal.svg")
 D = "Ø"
@@ -501,7 +502,7 @@ class HoleTableTest(unittest.TestCase):
         t0 = time.time()
         HT.make(page, view)
         self.doc.recompute()
-        self.assertLess(time.time() - t0, 1.0)
+        self.assertLess(time.time() - t0, 1.0 * _TIME_SCALE)
 
     # ---- scale, letters by diameter, tag size, pocket floor, polar pattern
 

@@ -26,6 +26,7 @@ from Routing import (
     plan_harness,
     wire_list,
 )
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 V = FreeCAD.Vector
 
@@ -273,7 +274,7 @@ class TestDrawing(DocCase):
     def test_dxf_export_and_makeNailboard_time(self):
         t = time.time()
         h, r = self.make(t6())
-        self.assertLess(time.time() - t, 5.0)
+        self.assertLess(time.time() - t, 5.0 * _TIME_SCALE)
         path = os.path.join(self.tmp, "nb.dxf")
         export_nailboard_dxf(r["page"], path)
         with open(path) as fh:
