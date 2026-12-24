@@ -147,8 +147,9 @@ BaseGeomPtr cloneGeom(const BaseGeomPtr& g)
     else if (auto p = std::dynamic_pointer_cast<Circle>(g)) {
         c = std::make_shared<Circle>(*p);
     }
-    else if (auto p = std::dynamic_pointer_cast<Ellipse>(g)) {
-        c = std::make_shared<Ellipse>(*p);
+    // Qualified: on Windows, wingdi.h declares a function called Ellipse (MSVC C2672)
+    else if (auto p = std::dynamic_pointer_cast<TechDraw::Ellipse>(g)) {
+        c = std::make_shared<TechDraw::Ellipse>(*p);
     }
     else if (auto p = std::dynamic_pointer_cast<BezierSegment>(g)) {
         c = std::make_shared<BezierSegment>(*p);

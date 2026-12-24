@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+# Builds an unsigned Windows installer of BlueSky with FreeCAD's own bundle scripts and keeps it as a run artifact.
+# Runs only for pushes to the ci/windows-installer branch.
+
+name: BlueSky Windows installer
+
+on:
+  push:
+    branches: [ci/windows-installer]
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: windows-2022
+    timeout-minutes: 340
+    env:
+      BUILD_TAG: test-2026.12.22
+      TARGET_PLATFORM: win-64
+    steps:
+    - name: Set platform environment variables
+      shell: bash -l {0}
+      run: |
+        echo 'PIXI_CACHE_DIR=D:\rattler' >> "$GITHUB_ENV"
+        echo 'RATTLER_CACHE_DIR=D:\rattler' >> "$GITHUB_ENV"
+
+    - name: Checkout source
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        fetch-depth: 2
+        submodules: 'recursive'
+
+    - uses: prefix-dev/setup-pixi@ad1da6449d9e506fd127fd67ab2d054a769f6a94 # v0.11.2
+      with:
+        pixi-version: v0.82.1
+        cache: false
+        locked: true
+
+    - name: Build packages
+      shell: bash
+      run: |
+        set -euo pipefail
+        python3 package/scripts/write_version_info.py ../freecad_version.txt
+        pixi run --locked "bash package/bundle/build.sh"
+
+    - name: Make the bundle and the installer (unsigned)
+      shell: bash
+      env:
+        MAKE_INSTALLER: "true"
+        UPLOAD_RELEASE: "false"
+        WINDOWS_SIGN_RELEASE: "0"
+      run: |
+        set -euo pipefail
+        cd package/bundle
+        pixi run --locked bash -c "cd windows && bash create_bundle.sh"
+        ls -la windows
+
+    - name: Keep the installer
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: BlueSky-Windows-installer
+        path: package/bundle/windows/*-installer.exe
+        compression-level: 0
+        retention-days: 14

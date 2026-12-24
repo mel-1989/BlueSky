@@ -1,6 +1,6 @@
 # What BlueSky adds to FreeCAD
 
-This list covers what is in the `fork/main` branch as of 2026-12-20 and is not in stock FreeCAD. Command names are written as they appear in the menus. If you cannot find one, press Ctrl+Shift+K and type part of its name: the command palette searches every workbench.
+This list covers what is in the `fork/main` branch as of 2026-12-23 and is not in stock FreeCAD. Command names are written as they appear in the menus. If you cannot find one, press Ctrl+Shift+K and type part of its name: the command palette searches every workbench.
 
 Everything not listed here works as it does in FreeCAD 27.1 development builds, and the [FreeCAD wiki](https://wiki.freecad.org) describes it.
 
@@ -14,9 +14,11 @@ Everything not listed here works as it does in FreeCAD 27.1 development builds, 
 
 ## The Open Sky look
 
-BlueSky ships two optional themes, Open Sky and its darker variant, Open Sky Dusk. They are preference packs: open Preferences, go to General, find them in the list of preference packs and press Apply, then restart, because some icons only change after a restart. To go back, apply FreeCAD Light or FreeCAD Dark in the same place.
+BlueSky starts in its own look, Open Sky, the first time it runs on a computer; settings you already have are left as they are. A darker variant, Open Sky Dusk, ships with it. Both are preference packs: open Preferences, go to General, find them in the list of preference packs and press Apply, then restart, because some icons only change after a restart. To go back to a stock look, pick the Light or Dark tile on the welcome screen or apply the stock Light or Dark pack in the same list.
 
-Known limits: the look is a first version. Some Part Design and Sketcher tools still show the old icons, and a toolbar row can look squeezed after switching back to FreeCAD Light until the next restart.
+The program itself is called BlueSky: the window title, the About box, the menus and the installer use that name, the application icon is a sky-gradient tile, and settings are kept in a `BlueSky` folder, separate from any FreeCAD you have installed. Some things keep FreeCAD's name on purpose or for now: the file format (`.FCStd`), the Python modules (`FreeCAD`, `FreeCADGui`), the program files on macOS and Linux (`FreeCAD`, `FreeCADCmd`), document file icons, and a few texts that are not translated.
+
+Known limits: the look is a first version. Some Part Design and Sketcher tools still show the old icons, a toolbar row can look squeezed after switching back to the stock Light look until the next restart, and the welcome screen's tiles offer only the stock Light and Dark looks, so choosing one there leaves Open Sky.
 
 ## References that survive edits
 

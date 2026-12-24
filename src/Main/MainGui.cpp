@@ -59,7 +59,7 @@
 
 const auto sBanner = std::format(
     "(C) 2001-{} FreeCAD contributors\n"
-    "FreeCAD is free and open-source software licensed under the terms of LGPL2+ license.\n\n",
+    "BlueSky is built on FreeCAD, free and open-source software licensed under the terms of LGPL2+ license.\n\n",
     Base::FCVersionInfo::CopyrightYear()
 );
 
@@ -208,10 +208,13 @@ int main(int argc, char** argv)
     auto pythonArguments = processArguments;
 
     // Name and Version of the Application
-    App::Application::Config()["ExeName"] = "FreeCAD";
-    App::Application::Config()["ExeVendor"] = "FreeCAD";
+    App::Application::Config()["ExeName"] = "BlueSky";
+    App::Application::Config()["ExeVendor"] = "BlueSky";
     App::Application::Config()["AppDataSkipVendor"] = "true";
-    App::Application::Config()["MaintainerUrl"] = "https://freecad.org";
+    // BlueSky starts in the Open Sky look: its preference pack is the first settings file
+    App::Application::Config()["UserParameterTemplate"]
+        = "Gui/PreferencePacks/Open Sky/Open Sky.cfg";
+    App::Application::Config()["MaintainerUrl"] = "https://github.com/mel-1989/BlueSky";
 
     // set the banner (for logging and console)
     App::Application::Config()["CopyrightInfo"] = sBanner;

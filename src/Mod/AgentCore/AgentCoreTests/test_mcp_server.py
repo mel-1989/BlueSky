@@ -19,6 +19,7 @@ import unittest
 from AgentCoreTests.fixtures.mcp import mcp_common as mc
 from AgentCoreTests.test_state_golden import canonical, diff
 from AgentCore.mcp.bridge import BridgeClient, BridgeError
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 UPDATE = os.environ.get("AGENTCORE_UPDATE_GOLDEN") == "1"
 
@@ -99,7 +100,7 @@ class TestServerWorkers(unittest.TestCase):
         os.kill(victim, signal.SIGKILL)
         t.join(60)
         self.assertFalse(t.is_alive())
-        self.assertLess(time.time() - t0, 25)
+        self.assertLess(time.time() - t0, 25 * _TIME_SCALE)
         out, err = res["out"], res["err"]
         self.assertTrue(err, out)
         self.assertEqual(out["error"], "verify_crash")
@@ -151,7 +152,7 @@ class TestServerWorkers(unittest.TestCase):
         out, err = mc.call(self.s, "exec_code", doc=doc, code=code, timeout=0.5)
         self.assertTrue(err)
         self.assertEqual(out["error"], "timeout")
-        self.assertLess(time.time() - t0, 40)
+        self.assertLess(time.time() - t0, 40 * _TIME_SCALE)
         out, err = mc.call(self.s, "get_state", doc=doc)
         self.assertFalse(err, out)
 

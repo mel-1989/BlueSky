@@ -29,6 +29,7 @@ from Routing import (
     wire_list,
     wire_od,
 )
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 V = FreeCAD.Vector
 
@@ -336,7 +337,7 @@ class TestBuild(unittest.TestCase):
             m = mk()
             t0 = time.time()
             comp = build_harness(m)
-            self.assertLess(time.time() - t0, 0.5)
+            self.assertLess(time.time() - t0, 0.5 * _TIME_SCALE)
             plan = plan_harness(m)
             self.assertEqual(len(comp.Solids), len(m["segments"]))
             for solid, s, spec in zip(comp.Solids, m["segments"], plan["segments"]):

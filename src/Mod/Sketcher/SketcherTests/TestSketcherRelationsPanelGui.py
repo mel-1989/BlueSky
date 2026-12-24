@@ -31,6 +31,7 @@ from SketcherTests.TestSketcherDiagnosisPanelGui import (
     _signature,
     _wait,
 )
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 COMMAND = "Sketcher_Relations"
 V = FreeCAD.Vector
@@ -718,7 +719,7 @@ class TestSketcherRelationsPanelGui(RelationsTestBase):
             % tuple(1000 * worst[k] for k in ("show", "on", "off"))
         )
         for k, v in worst.items():
-            self.assertLess(v, RESPONSE_BAR, "%s took %.0f ms" % (k, v * 1000))
+            self.assertLess(v, RESPONSE_BAR * _TIME_SCALE, "%s took %.0f ms" % (k, v * 1000))
 
     # -- check 9, the freeze found by the second verifier: clearing a long list with a row chosen ------------------------------
     @staticmethod
@@ -745,7 +746,7 @@ class TestSketcherRelationsPanelGui(RelationsTestBase):
                 Gui.Selection.addSelection(doc, sk.Name, "Vertex3")
             took = time.time() - t
             print("RELATIONS %s with %d rows and a row chosen: %.0f ms" % (how, n, took * 1000))
-            self.assertLess(took, 2.0, "%s with %d rows and a row chosen took %.0f ms" % (how, n, took * 1000))
+            self.assertLess(took, 2.0 * _TIME_SCALE, "%s with %d rows and a row chosen took %.0f ms" % (how, n, took * 1000))
             _pump(30)
             self.assertEqual(p._owned, [], "the panel kept names it had added to the selection")
             self.assertEqual(

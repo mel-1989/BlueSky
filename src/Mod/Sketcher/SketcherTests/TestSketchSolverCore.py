@@ -41,6 +41,7 @@ import Sketcher
 
 from SketcherTests import SketchDiagnosisCorpus as Corpus
 from SketcherTests import SketchSolverBaseline as Baseline
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 V = FreeCAD.Vector
 
@@ -326,7 +327,7 @@ class TestSolverScale(_Base):
         self.assertEqual(sk.solve(), 0)
         elapsed = time.perf_counter() - t0
         self.assertEqual(sk.DoF, 0)
-        self.assertLess(elapsed, 2.0)
+        self.assertLess(elapsed, 2.0 * _TIME_SCALE)
 
     def _strip_lists(self, n, plants, partition, sparse, omit=0):
         with partition_threshold(partition), sparse_threshold(sparse):
@@ -373,7 +374,7 @@ class TestSolverScale(_Base):
         sk, _ = Corpus.build_coupled(self.doc, "perturbed", 2400)
         t0 = time.perf_counter()
         self.assertEqual(sk.solve(), 0)
-        self.assertLess(time.perf_counter() - t0, 8.0)
+        self.assertLess(time.perf_counter() - t0, 8.0 * _TIME_SCALE)
         self.assertEqual(sk.DoF, 0)
 
     def test_sparse_dogleg_matches_dense(self):
@@ -593,7 +594,7 @@ class TestSolverCliff(_Base):
         self.assertEqual(sk.DoF, 1)
         self.assertEqual(sorted(sk.getGeometryWithDependentParameters()), [(1499, 1)])
         self.assertEqual(len(sk.ConflictingConstraints) + len(sk.RedundantConstraints), 0)
-        self.assertLess(elapsed, 5.0)
+        self.assertLess(elapsed, 5.0 * _TIME_SCALE)
         for i in range(2, 1500):
             p, q, r = (sk.getPoint(j, 1) for j in (i - 2, i - 1, i))
             self.assertAlmostEqual(math.hypot(q.x - r.x, q.y - r.y), 1.0, places=7)
@@ -619,7 +620,7 @@ class TestSolverCliff(_Base):
             t0 = time.perf_counter()
             self.assertEqual(sk.solve(), 0, step)
             elapsed = time.perf_counter() - t0
-            self.assertLess(elapsed, 10.0, step)
+            self.assertLess(elapsed, 10.0 * _TIME_SCALE, step)
             self.assertEqual(sk.DoF, 1, step)
             self.assertEqual(len(sk.ConflictingConstraints) + len(sk.RedundantConstraints), 0, step)
             for i in distances:

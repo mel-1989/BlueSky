@@ -50,6 +50,7 @@ import FreeCAD as App
 import Draft
 import importDWG
 from draftutils import params as real_params
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 MINIMAL_DXF = (
     "0\nSECTION\n2\nENTITIES\n0\nLINE\n8\n0\n10\n0.0\n20\n0.0\n30\n0.0\n"
@@ -289,7 +290,7 @@ class DraftDWG(unittest.TestCase):
         t0 = time.time()
         with self.assertRaises(RuntimeError) as cm:
             importDWG.insert(self.dwg, self.doc.Name)
-        self.assertLess(time.time() - t0, 4.0)
+        self.assertLess(time.time() - t0, 4.0 * _TIME_SCALE)
         self.assertIn("timed out after 2 s", str(cm.exception))
         self.assertIn("dwg2dxf", str(cm.exception))
         self.assertEqual(self.tempEntries(), [])

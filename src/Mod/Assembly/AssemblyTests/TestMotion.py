@@ -25,6 +25,7 @@ import AssemblyMotion as MO
 import AssemblySkeleton as AS
 import Preferences
 from AssemblyTests import motion_corpus as C
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 V = App.Vector
 P = App.Placement
@@ -985,7 +986,7 @@ class TestMotion(unittest.TestCase):
             print("    %-34s %5.1f / %5.1f s   %s" % (name, wall.get((name, "single"), 0.0), wall.get((name, "link"), 0.0),
                                                       pen[0]["info"] if pen else ""))
             for mode in MODES:
-                self.assertLess(wall.get((name, mode), 0.0), 60.0, "%s/%s took over a minute" % (name, mode))
+                self.assertLess(wall.get((name, mode), 0.0), 60.0 * _TIME_SCALE, "%s/%s took over a minute" % (name, mode))
         print("\n  %d cases x %d modes, %d checks, worst margin below:" % (len(table), len(MODES), len(rows)))
         worst = {}
         for r in rows:

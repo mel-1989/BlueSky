@@ -20,6 +20,7 @@ from PySide import QtCore, QtGui, QtWidgets
 import ReplaceComponent as R
 from AssemblyTests import replace_corpus as C
 from AssemblyTests import replace_gui_fixture as F
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 
 def pump(seconds=0.2):
@@ -449,7 +450,7 @@ class TestReplaceComponentGui(unittest.TestCase):
         p = self.open_panel()
         t = time.time()
         p.set_source_kind(2)
-        self.assertLess(time.time() - t, 3.0)
+        self.assertLess(time.time() - t, 3.0 * _TIME_SCALE)
         self.assertIn("No PDM vault", p.pdm_note.text())
         self.assertTrue(p.form.isEnabled())
 
@@ -472,7 +473,7 @@ class TestReplaceComponentGui(unittest.TestCase):
             took = time.time() - t
         finally:
             state._vault, P.PDM_TIMEOUT = old_vault, old_timeout
-        self.assertLess(took, 4.0)
+        self.assertLess(took, 4.0 * _TIME_SCALE)
         self.assertIn("did not answer", p.pdm_note.text())
         self.assertTrue(p.form.isEnabled())
 

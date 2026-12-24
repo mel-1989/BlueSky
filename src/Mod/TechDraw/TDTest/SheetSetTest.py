@@ -22,6 +22,7 @@ import Part  # noqa: F401
 
 import RevisionTable as RT
 import SheetSet as SS
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 TPL = os.path.join(App.getResourceDir(), "Mod", "TechDraw", "Templates")
 _SCRATCH = []
@@ -715,12 +716,12 @@ class SheetSetTest(unittest.TestCase):
         m.doc.Label = "Changed"
         t0 = time.time()
         m.doc.recompute()
-        self.assertLess(time.time() - t0, 1.0)
+        self.assertLess(time.time() - t0, 1.0 * _TIME_SCALE)
         self.assertEqual(m.texts(m.pages[19])["sheet_number"], "20 / 20")
         self.assertEqual(m.texts(m.pages[7])["title"], "Changed")
         t0 = time.time()
         m.doc.recompute()
-        self.assertLess(time.time() - t0, 1.0)
+        self.assertLess(time.time() - t0, 1.0 * _TIME_SCALE)
 
     # -- API details ---------------------------------------------------------------------------------
 

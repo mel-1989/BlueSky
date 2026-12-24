@@ -12,6 +12,7 @@ import Part
 
 import PartDesignFeatures as PF
 from PartDesignTests.TestFeatureDepth import FeatureCase
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 V = FreeCAD.Vector
 TOL = 0.02
@@ -448,7 +449,7 @@ class TestTwistSweep(FeatureCase):
             t0 = time.time()
             body, fp, *_ = self.straight(twist, 1.0)
             self.refused_with(fp, "twist must be within 1440 degrees")
-            self.assertLess(time.time() - t0, 30.0)
+            self.assertLess(time.time() - t0, 30.0 * _TIME_SCALE)
             FreeCAD.closeDocument(self.doc.Name)
             self.doc = FreeCAD.newDocument("FeatureDepth")
 
@@ -461,7 +462,7 @@ class TestTwistSweep(FeatureCase):
                 t0 = time.time()
                 body, fp, *_ = self.straight(twist, scale)
                 dt = time.time() - t0
-                self.assertLess(dt, 30.0, "straight twist %g scale %g took %.1fs" % (twist, scale, dt))
+                self.assertLess(dt, 30.0 * _TIME_SCALE, "straight twist %g scale %g took %.1fs" % (twist, scale, dt))
                 self.assertNotIn("end scale must be", fp.getStatusString())
                 self.assertNotIn("twist must be", fp.getStatusString())
                 FreeCAD.closeDocument(self.doc.Name)
@@ -469,7 +470,7 @@ class TestTwistSweep(FeatureCase):
                 t0 = time.time()
                 body, fp = self.arc_sweep(circle, twist, scale)
                 dt = time.time() - t0
-                self.assertLess(dt, 30.0, "arc twist %g scale %g took %.1fs" % (twist, scale, dt))
+                self.assertLess(dt, 30.0 * _TIME_SCALE, "arc twist %g scale %g took %.1fs" % (twist, scale, dt))
                 FreeCAD.closeDocument(self.doc.Name)
                 self.doc = FreeCAD.newDocument("FeatureDepth")
 

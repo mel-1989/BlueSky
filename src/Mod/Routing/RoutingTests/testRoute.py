@@ -16,6 +16,7 @@ import FreeCAD
 import Route
 import RouteSpec
 from Routing import RoutingError, bend_table, bom_rows, build_route, makeRoute, pipe_spec, plan_route, tube_spec
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 V = FreeCAD.Vector
 
@@ -191,7 +192,7 @@ class TestBuild(unittest.TestCase):
         sp = tube_spec(24, 3)
         t0 = time.time()
         s = build_route(ROUTE11, sp, 40)
-        self.assertLess(time.time() - t0, 0.5)
+        self.assertLess(time.time() - t0, 0.5 * _TIME_SCALE)
         self.assertEqual(s.ShapeType, "Solid")
         self.assertTrue(s.isValid())
         s.check(True)

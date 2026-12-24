@@ -23,6 +23,8 @@
  ***************************************************************************/
 
 #include <algorithm>
+#include <cstring>
+#include <limits>
 #include <QApplication>
 #include <QDir>
 #include <QKeyEvent>
@@ -175,7 +177,81 @@ public:
     TStringMap mapSupportedLocales;
     std::vector<QTranslator*> translators; /**< A list of all created translators */
     QStringList paths;
+    QTranslator* brand = nullptr; /**< BlueSky: shows the product name in translated texts */
+    std::size_t brandOver = std::numeric_limits<std::size_t>::max();
 };
+
+/**
+ * BlueSky: the product is not called FreeCAD, but several thousand translatable texts say so.
+ * This translator sits in front of the real ones, asks them for the text and writes the
+ * product name (the ExeName setting) where the whole word "FreeCAD" stands. Names such as
+ * FreeCADGui and freecad.org are left alone, and so is everything when ExeName is "FreeCAD".
+ */
+class BrandTranslator: public QTranslator
+{
+public:
+    BrandTranslator(const std::vector<QTranslator*>& others, const QString& brand)
+        : others(others)
+        , brand(brand)
+    {}
+
+    bool isEmpty() const override
+    {
+        return false;
+    }
+
+    QString translate(
+        const char* context,
+        const char* sourceText,
+        const char* disambiguation = nullptr,
+        int n = -1
+    ) const override
+    {
+        QString text;
+        for (auto it = others.rbegin(); it != others.rend(); ++it) {
+            text = (*it)->translate(context, sourceText, disambiguation, n);
+            if (!text.isNull()) {
+                break;
+            }
+        }
+        if (text.isNull()) {
+            if (!sourceText || !std::strstr(sourceText, "FreeCAD")) {
+                return {};
+            }
+            text = QString::fromUtf8(sourceText);
+        }
+        else if (!text.contains(QLatin1String("FreeCAD"))) {
+            return text;
+        }
+        static const QRegularExpression word(QStringLiteral("\\bFreeCAD\\b"));
+        text.replace(word, brand);
+        return text;
+    }
+
+private:
+    const std::vector<QTranslator*>& others;
+    QString brand;
+};
+
+/// Keeps the brand translator the first one Qt asks (the one installed last).
+static void raiseBrand(TranslatorP* d)
+{
+    const std::string name = App::Application::Config()["ExeName"];
+    if (!qApp || name.empty() || name == "FreeCAD") {
+        return;
+    }
+    if (d->brand && d->brandOver == d->translators.size()) {
+        return;
+    }
+    if (d->brand) {
+        qApp->removeTranslator(d->brand);
+    }
+    else {
+        d->brand = new BrandTranslator(d->translators, QString::fromStdString(name));
+    }
+    qApp->installTranslator(d->brand);
+    d->brandOver = d->translators.size();
+}
 }  // namespace Gui
 
 class Translator::ParameterObserver: public ParameterGrp::ObserverType
@@ -307,6 +383,12 @@ Translator::Translator()
 Translator::~Translator()
 {
     removeTranslators();
+    if (d->brand) {
+        if (qApp) {
+            qApp->removeTranslator(d->brand);
+        }
+        delete d->brand;
+    }
     delete d;
 }
 
@@ -359,6 +441,7 @@ void Translator::activateLanguage(const char* lang)
     if (std::ranges::find(languages, lang) != languages.end()) {
         refresh();
     }
+    raiseBrand(d);
 }
 
 std::string Translator::activeLanguage() const
@@ -489,6 +572,14 @@ void Translator::installQMFiles(const QDir& dir, const char* locale)
  */
 void Translator::refresh()
 {
+    struct Raise
+    {
+        TranslatorP* d;
+        ~Raise()
+        {
+            raiseBrand(d);
+        }
+    } raise {d};
     if (d->activatedLanguage == pseudoLanguage) {
         if (d->translators.empty()) {
             auto translator = new PseudoTranslator;
@@ -521,6 +612,7 @@ void Translator::removeTranslators()
     }
 
     d->translators.clear();
+    d->brandOver = std::numeric_limits<std::size_t>::max();  // new ones go in front of it
 }
 
 bool Translator::eventFilter(QObject* obj, QEvent* ev)

@@ -60,6 +60,7 @@ with Path(__file__).with_name('version.nsh').open('w', encoding='utf-8') as outp
 !define APP_VERSION_MINOR "{version[1]}"
 !define APP_VERSION_PATCH "{version[2]}"
 !define APP_VERSION_REVISION "{version[3].split()[0]}"
-!define APP_NAME "{FreeCAD.ConfigGet('ExeName')}"
+!define APP_NAME "BlueSky"
+!define APP_EXE_NAME "{FreeCAD.ConfigGet('ExeName')}"
 ''')
     output.write('\n'.join(payload_macros(Path(root), deps)) + '\n')

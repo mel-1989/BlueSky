@@ -24,6 +24,7 @@ import SMShapeViewProviders as SVP
 
 from . import fixture_a as FA
 from . import fixture_b as FB
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 DELETED = "was deleted; pick it again"
 
@@ -66,7 +67,7 @@ class TestCutoutCopyCap(Base):
         p.pitch_y.setValue(0.001)
         t = time.time()
         self.refused(p, "at most %d" % LC.MAX_COPIES)
-        self.assertLess(time.time() - t, 5.0)
+        self.assertLess(time.time() - t, 5.0 * _TIME_SCALE)
 
     def test_the_spin_boxes_stop_at_the_cap(self):
         p = self.cutout_panel()

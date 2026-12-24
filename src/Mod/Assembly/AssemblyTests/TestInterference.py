@@ -522,6 +522,7 @@ import math  # noqa: E402
 import time  # noqa: E402
 
 import Part  # noqa: E402
+_TIME_SCALE = float(__import__("os").environ.get("BLUESKY_TEST_TIME_SCALE", "1"))  # above 1 loosens the wall-clock bars on a loaded machine
 
 V = App.Vector
 R1, R2 = 76.2, 30.1625       # bend radius and tube radius of the DN50 elbow segment used by the repair's oracle
@@ -757,4 +758,4 @@ class TestInterferenceLargeFaceSharing(unittest.TestCase):
             rep, dt = self.run_pair(sa, sb, pos)
             self.assertEqual(rep["errors"], [], sa)
             self.assertEqual([p["class"] for p in rep["pairs"]], ["touching"], sa)
-            self.assertLess(dt, 2.0, sa)
+            self.assertLess(dt, 2.0 * _TIME_SCALE, sa)

@@ -75,7 +75,7 @@ This is the area with the most work in it and the hardest to test automatically.
 
 ### The look
 
-- Apply Open Sky or Open Sky Dusk (Preferences, General, preference packs), restart, and work in it for a while. What is hard to read, hard to find or plainly broken?
+- BlueSky starts in the Open Sky look on a computer with no earlier settings. Work in it for a while, and try Open Sky Dusk (Preferences, General, preference packs, Apply, then restart). What is hard to read, hard to find or plainly broken?
 
 ### Routing, surfaces, moulds, PDM
 
@@ -113,7 +113,7 @@ Reports about things other than bugs are just as useful:
 
 ## What is already known
 
-- Only Apple Silicon Macs have been tested. Linux and Windows builds have not been tried.
+- Only Apple Silicon Macs have been tested by hand. A Windows installer exists and passes its start-up checks, but nobody has worked in it yet; Linux has not been tried.
 - The app is not yet renamed: title, About box, icon and settings folder all say FreeCAD.
 - A lost reference is reported but there is no tool yet that helps re-attach it.
 - Formed sheet metal features cannot be unfolded, and sheet metal parts made of several bodies are not supported.

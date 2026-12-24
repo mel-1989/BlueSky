@@ -1,5 +1,5 @@
 ﻿/*
-FreeCAD Installer Language File
+BlueSky Installer Language File
 Language: Ukrainian
 */
 
@@ -16,27 +16,27 @@ ${LangFileString} TEXT_FINISH_WEBSITE "Відвідати freecad.org, щоб о
 ${LangFileString} SecFileAssocTitle "Прив’язка файлів"
 ${LangFileString} SecDesktopTitle "Піктограма стільниці"
 
-${LangFileString} SecCoreDescription "Файли FreeCAD."
-${LangFileString} SecFileAssocDescription "Файли з суфіксом .FCStd автоматично відкриватимуться за допомогою FreeCAD."
-${LangFileString} SecDesktopDescription "Піктограма FreeCAD на стільниці."
+${LangFileString} SecCoreDescription "Файли BlueSky."
+${LangFileString} SecFileAssocDescription "Файли з суфіксом .FCStd автоматично відкриватимуться за допомогою BlueSky."
+${LangFileString} SecDesktopDescription "Піктограма BlueSky на стільниці."
 
-${LangFileString} AlreadyInstalled "FreeCAD ${APP_SERIES_KEY2} вже встановлено!$\r$\n\
-				Чи хочете ви попри ці зауваження встановити FreeCAD на місце наявної версії?"
-${LangFileString} NewerInstalled "Ви намагаєтеся встановити версію FreeCAD, яка є застарілою порівняно з вже встановленою.$\r$\n\
-				  Якщо ви хочете встановити застарілу версію, вам слід спочатку вилучити вже встановлений FreeCAD $OldVersionNumber."
+${LangFileString} AlreadyInstalled "BlueSky ${APP_SERIES_KEY2} вже встановлено!$\r$\n\
+				Чи хочете ви попри ці зауваження встановити BlueSky на місце наявної версії?"
+${LangFileString} NewerInstalled "Ви намагаєтеся встановити версію BlueSky, яка є застарілою порівняно з вже встановленою.$\r$\n\
+				  Якщо ви хочете встановити застарілу версію, вам слід спочатку вилучити вже встановлений BlueSky $OldVersionNumber."
 
-${LangFileString} FinishPageRun "Запустити FreeCAD"
+${LangFileString} FinishPageRun "Запустити BlueSky"
 
-${LangFileString} UnNotInRegistryLabel "Не вдалося знайти записи FreeCAD у регістрі.$\r$\n\
+${LangFileString} UnNotInRegistryLabel "Не вдалося знайти записи BlueSky у регістрі.$\r$\n\
 					Записи на стільниці і у меню запуску вилучено не буде."
-${LangFileString} UnInstallRunning "Спочатку слід завершити роботу програми FreeCAD!"
-${LangFileString} UnNotAdminLabel "Для вилучення FreeCAD вам слід мати привілеї адміністратора!"
-${LangFileString} UnReallyRemoveLabel "Ви справді бажаєте повністю вилучити FreeCAD і всі його компоненти?"
-${LangFileString} UnFreeCADPreferencesTitle 'Параметри FreeCAD, встановлені користувачем'
+${LangFileString} UnInstallRunning "Спочатку слід завершити роботу програми BlueSky!"
+${LangFileString} UnNotAdminLabel "Для вилучення BlueSky вам слід мати привілеї адміністратора!"
+${LangFileString} UnReallyRemoveLabel "Ви справді бажаєте повністю вилучити BlueSky і всі його компоненти?"
+${LangFileString} UnFreeCADPreferencesTitle 'Параметри BlueSky, встановлені користувачем'
 
-${LangFileString} SecUnPreferencesDescription 'Вилучає теку з налаштуваннями FreeCAD$\r$\n\
+${LangFileString} SecUnPreferencesDescription 'Вилучає теку з налаштуваннями BlueSky$\r$\n\
 						$\"$AppPre\username\$\r$\n\
 						$AppSuff\$\r$\n\
 						${APP_DIR_USERDATA}$\")$\r$\n\
 						для всіх користувачів.'
-${LangFileString} SecUnProgramFilesDescription "Вилучити FreeCAD і всі його компоненти."
+${LangFileString} SecUnProgramFilesDescription "Вилучити BlueSky і всі його компоненти."

@@ -1399,6 +1399,7 @@ protected:
     void hasSetValue() override;
 
     friend class PropertyXLinkSubList;
+    friend struct AgentTurnAccess;  // AgentTurnIntrospect.cpp reads docName
 
 protected:
     DocInfoPtr docInfo;
