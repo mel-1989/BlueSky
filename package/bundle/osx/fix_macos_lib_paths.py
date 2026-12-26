@@ -76,7 +76,7 @@ def scan_directory(directory, recursive=False):
             if rpath == "@loader_path":
                 rpath = "@loader_path/"
 
-            if os.path.isabs(rpath) and os.path.samefile(file_dir, rpath):
+            if os.path.isabs(rpath) and os.path.exists(rpath) and os.path.samefile(file_dir, rpath):
                 if scanmode:
                     print(f'\nFound absolute path in LC_RPATH: {rpath}\nIn: {full_path}')
                 else:
