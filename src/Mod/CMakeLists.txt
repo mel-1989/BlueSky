@@ -1,6 +1,10 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 # SPDX-FileNotice: Part of the FreeCAD project.
 
+if(APPLE AND BUILD_GUI)
+  add_subdirectory(BlueSkyAppearance)
+endif()
+
 if(BUILD_AGENTCORE)
   add_subdirectory(AgentCore)
 endif(BUILD_AGENTCORE)

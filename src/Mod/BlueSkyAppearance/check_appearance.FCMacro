@@ -1,0 +1,59 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+"""Exercise BlueSky's native Qt appearance signal in a disposable GUI profile."""
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import traceback
+
+import FreeCAD as App
+import FreeCADGui as Gui
+from PySide import QtCore, QtWidgets
+
+home = Path(os.environ["FREECAD_USER_HOME"]).resolve()
+assert Path(App.ConfigGet("UserParameter")).resolve().parent == home
+assert (home / "appearance-test").is_file()
+qt_app = QtWidgets.QApplication.instance()
+hints = qt_app.styleHints()
+scheme = QtCore.Qt.ColorScheme
+original = hints.colorScheme()
+other = scheme.Light if original == scheme.Dark else scheme.Dark
+modes = [original, other, original]
+samples = []
+prefs = App.ParamGet("User parameter:BaseApp/Preferences/MainWindow")
+tree = App.ParamGet("User parameter:BaseApp/Preferences/TreeView")
+view = App.ParamGet("User parameter:BaseApp/Preferences/View")
+doc = App.ActiveDocument or App.newDocument("Appearance")
+tree.SetInt("Indentation", 23)
+
+
+def sample():
+    try:
+        index = len(samples)
+        expected = "Open Sky Dusk" if modes[index] == scheme.Dark else "Open Sky"
+        sheet = qt_app.styleSheet()
+        entry = dict(theme=prefs.GetString("Theme"), length=len(sheet),
+                     style=hashlib.sha256(sheet.encode()).hexdigest(),
+                     sky=view.GetUnsigned("BackgroundColor"), indent=tree.GetInt("Indentation"))
+        samples.append(entry)
+        assert entry["theme"] == expected, entry
+        assert prefs.GetString("StyleSheet") == "Open Sky.qss" and sheet
+        assert entry["indent"] == 23 and App.ActiveDocument == doc
+        if index < 2:
+            hints.colorSchemeChanged.emit(modes[index + 1])
+            QtCore.QTimer.singleShot(1400, sample)
+            return
+        assert samples[0] == samples[2]
+        assert samples[0]["style"] != samples[1]["style"]
+        assert samples[0]["sky"] != samples[1]["sky"]
+        result = {"passed": True}
+    except Exception:
+        result = {"passed": False, "error": traceback.format_exc()}
+    result["samples"] = samples
+    (home / "results.json").write_text(json.dumps(result, indent=2))
+    App.closeDocument(doc.Name)
+    Gui.getMainWindow().close()
+
+
+QtCore.QTimer.singleShot(1400, sample)

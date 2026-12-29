@@ -84,7 +84,7 @@ FREECAD_USER_HOME="$HOME/bluesky-profile" pixi run freecad-release
 
 The first part of that line gives BlueSky its own folder for settings and recent files. Without it, BlueSky shares the settings of any FreeCAD you have installed, and each may change the other's preferences. Keep using the same line every time you start it.
 
-The window title and the About box say BlueSky 27.1 (development), and a first start opens in the Open Sky look. Press Ctrl+Shift+K to open the command palette, which stock FreeCAD does not have. The workbench selector also lists Sheet Metal, Weldment, Routing and PDM. The program files keep FreeCAD's names on macOS and Linux (`FreeCAD`, `FreeCADCmd`); on Windows the installer puts in `BlueSky.exe`.
+The window title and the About box say BlueSky 27.1 (development), and a first start opens in Open Sky or, on a Mac in dark mode, Open Sky Dusk. Press Ctrl+Shift+K to open the command palette, which stock FreeCAD does not have. The workbench selector also lists Sheet Metal, Weldment, Routing and PDM. The program files keep FreeCAD's names on macOS and Linux (`FreeCAD`, `FreeCADCmd`); on Windows the installer puts in `BlueSky.exe`.
 
 To check the build without opening a window:
 

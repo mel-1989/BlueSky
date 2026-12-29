@@ -37,7 +37,7 @@ The full list, with the menu name of every new command, is in [docs/bluesky/FEAT
 | PMI and STEP | Author 3D annotations (PMI) on a part, and exchange them through STEP AP242, which is now the default STEP schema |
 | PDM (new workbench) | A vault with check-out and check-in, revisions, where-used and lifecycle states, and a save format made of text files that git can compare |
 | Everywhere | A command palette (Ctrl+Shift+K) that searches every command, plainer error messages, and faster handling of large assemblies |
-| Look | BlueSky's own name, icon and look: it starts in the Open Sky theme on first run, with a darker variant, Open Sky Dusk. The stock Light and Dark themes are unchanged and one click away |
+| Look | On macOS, BlueSky follows the system appearance with Open Sky in light mode and Open Sky Dusk in dark mode. Other platforms start in Open Sky. Stock themes remain available |
 | For AI agents | A built-in MCP server, and a review panel where a person accepts or rejects what an agent changed, as one undo step |
 
 Some things are built but not in this branch yet, among them automatic drawing layout and balloons, and a static stress study in one call. They are listed at the end of [FEATURES.md](docs/bluesky/FEATURES.md) so that nobody goes looking for them.

@@ -75,7 +75,7 @@ This is the area with the most work in it and the hardest to test automatically.
 
 ### The look
 
-- BlueSky starts in the Open Sky look on a computer with no earlier settings. Work in it for a while, and try Open Sky Dusk (Preferences, General, preference packs, Apply, then restart). What is hard to read, hard to find or plainly broken?
+- On a Mac, open a part and switch macOS between light and dark appearances. Check that the sky, toolbar icons and panels change together, the part stays open and the layout stays put. Restart in each mode. Select a stock theme and check that BlueSky respects it after a restart. On other platforms, try both Open Sky packs under Preferences → General.
 
 ### Routing, surfaces, moulds, PDM
 

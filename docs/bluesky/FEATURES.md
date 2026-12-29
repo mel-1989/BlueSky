@@ -14,7 +14,9 @@ Everything not listed here works as it does in FreeCAD 27.1 development builds, 
 
 ## The Open Sky look
 
-BlueSky starts in its own look, Open Sky, the first time it runs on a computer; settings you already have are left as they are. A darker variant, Open Sky Dusk, ships with it. Both are preference packs: open Preferences, go to General, find them in the list of preference packs and press Apply, then restart, because some icons only change after a restart. To go back to a stock look, pick the Light or Dark tile on the welcome screen or apply the stock Light or Dark pack in the same list.
+On macOS, BlueSky follows the system appearance at startup and while the app is running. Light mode uses Open Sky and dark mode uses Open Sky Dusk. The first launch after upgrading also switches existing FreeCAD Light and FreeCAD Dark profiles to this default. Other custom themes stay selected. On other platforms, new profiles start in Open Sky.
+
+To keep a stock look, select Light or Dark on the welcome screen or apply a different pack under Preferences → General. To follow macOS again, apply either Open Sky pack and restart. Some icons refresh only after a restart.
 
 The program itself is called BlueSky: the window title, the About box, the menus and the installer use that name, the application icon is a sky-gradient tile, and settings are kept in a `BlueSky` folder, separate from any FreeCAD you have installed. Some things keep FreeCAD's name on purpose or for now: the file format (`.FCStd`), the Python modules (`FreeCAD`, `FreeCADGui`), the program files on macOS and Linux (`FreeCAD`, `FreeCADCmd`), document file icons, and a few texts that are not translated.
 
