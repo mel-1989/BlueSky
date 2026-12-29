@@ -69,14 +69,6 @@ Report problems in the [Issues](https://github.com/mel-1989/BlueSky/issues) of t
 
 The most useful reports say what you did, what you expected from your experience with other CAD systems, and what happened instead, with the file attached.
 
-## How it is built
-
-The work follows a written plan that splits the gap between FreeCAD and commercial CAD into modules, each with its own acceptance checks. For each piece, an agent writes the change on its own branch, a second agent that did not write it tries to break it, and a merge gate then builds the result and runs the Python and C++ test suites, a set of stored geometry comparisons and, for user-interface work, screenshot comparisons. A branch that fails any of these is not merged. At the last full count the fork passed 6,533 Python tests and 2,580 C++ tests with no new failures against stock FreeCAD.
-
-A change can pass every test and still be wrong in ways that only someone who uses CAD for a living would notice, which is why the fork is going to testers now.
-
-The work is clean-room. Commercial CAD systems are used only as a yardstick for capability, described from public documentation and published standards. None of their code, file-format internals, interface text or icons is used.
-
 ## Relationship to FreeCAD
 
 BlueSky is built on FreeCAD, and this repository keeps all of FreeCAD's history and credit. Changes from upstream FreeCAD are merged in regularly.
